@@ -1,0 +1,5 @@
+SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec,
+       pmra_error, pmdec_error, phot_g_mean_mag, ruwe
+FROM gaiadr3.gaia_source
+WHERE 1 = CONTAINS(POINT(ra, dec), CIRCLE(35.15, 57.14, 1.0))
+  AND phot_g_mean_mag < 18
