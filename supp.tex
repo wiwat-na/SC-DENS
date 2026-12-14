@@ -1,0 +1,197 @@
+%% Supplementary material for the SC-DENS manuscript (CSDA). Draft 0.2, 14 December 2026.
+%% Build: pdflatex supp; bibtex supp; pdflatex supp; pdflatex supp
+%% Cross-references to the main paper are hard-coded (Lemma 5, Theorem 6, Proposition 9, Section 4.3, Tables 1 and 5, Figure 2): recheck after renumbering.
+%% Sources: sc-dens-theory/sc_dens_theorems.tex (draft 0.2, Sections 3 and 5), sc-dens-experiments/sas_check/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\PD}{\mathbb{P}_{D}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\kl}{\mathrm{kl}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Supplementary material for\\ ``Certifying density-based cluster splits with exact finite-sample validity: a sample-splitting mode-versus-saddle test with split-level false discovery rate control''}
+\author{Wiwat Sriphum and Mehtabhorn Obthong}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent References to sections, equations, lemmas and theorems without the prefix S refer to the main paper. Code, configurations, seeds and per-replication results are available at \url{https://github.com/wiwat-na/SC-DENS}.
+
+\tableofcontents
+
+%======================================================================
+\section{Saddle-band volume: statement and proof}\label{s:band}
+
+This section gives the full statement and proof of the band-volume result summarised in Section~4.3 and Appendix~B of the main paper. The geometry is the oracle one: the true density $f$ replaces $\hat f$, there is no grid, and $\gamma$ is a true maximum-bottleneck path between the two cores.
+
+\begin{proposition}[Saddle-band volume, oracle]\label{prop:band}
+Assume:
+\begin{itemize}
+\item[(G1)] $f\in C^3$ in a neighbourhood of the saddle $x^\ast$, where $f(x^\ast)=L$, and $f\in C^1$ on a compact neighbourhood of the whole path $\gamma$. In coordinates in which $e_1$ is the tangent of $\gamma$ at $x^\ast$, $\nabla^2f(x^\ast)=L\,\mathrm{diag}(a,-b,\dots,-b)$ with $a,b>0$ (one positive eigenvalue, that is, Morse index $d-1$ of $f$, and isotropic transverse curvature).
+\item[(G2)] $\gamma$ is a non-self-intersecting $C^2$ curve joining $A_1$ and $A_2$ through $x^\ast$ and tangent to $e_1$ at $x^\ast$ (a separate assumption; see Remark~\ref{rem:path}).
+\item[(G3)] There are $\rho_0,\delta_0>0$ such that $f(\gamma(t))\ge(1+\delta_0)L$ whenever $|\gamma(t)-x^\ast|\ge\rho_0/2$.
+\item[(G4)] $S_{r,\delta}=\{x:\mathrm{dist}(x,\gamma)\le r,\ |f(x)/L-1|\le\delta\}$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item[(i)] (non-asymptotic) $(1-\delta)L\,|S_{r,\delta}|\le P(S_{r,\delta})\le(1+\delta)L\,|S_{r,\delta}|$, so $\E[W]=N\,L\,|S_{r,\delta}|\,\{1+O(\delta)\}$.
+\item[(ii)] Let $r_\delta=\sqrt{2\delta/b}$ and $r=Rr_\delta$ with $R$ fixed. As $\delta\to0$,
+\begin{gather*}
+|S_{r,\delta}|=\Bigl(\frac{2\delta}{a}\Bigr)^{1/2}\Bigl(\frac{2\delta}{b}\Bigr)^{(d-1)/2}\bigl\{V_d(R)+o(1)\bigr\},\\
+V_d(R)=\int_{y\in\R^{d-1},\,|y|\le R}2\Bigl[\sqrt{1+|y|^2}-\sqrt{(|y|^2-1)_+}\Bigr]dy,
+\end{gather*}
+and in particular
+\begin{gather*}
+V_2(R)=2\bigl[R\sqrt{R^2+1}+\operatorname{asinh}R\bigr]-2\bigl[R\sqrt{R^2-1}-\operatorname{acosh}R\bigr]_{R>1},\\
+V_3(R)=\tfrac{4\pi}{3}\bigl[(R^2+1)^{3/2}-1-(R^2-1)_+^{3/2}\bigr].
+\end{gather*}
+\item[(iii)] $V_2(R)=4R+O(R^3)$ as $R\to0$, $V_2(R)=2+4\log(2R)+o(1)$ as $R\to\infty$, and $V_3(R)\sim4\pi R$ as $R\to\infty$. These are properties of the local model only, because (ii) is a limit as $\delta\to0$ with $R$ fixed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) On $S$, $(1-\delta)L\le f\le(1+\delta)L$; integrate.
+
+(ii) \emph{Step 1: points far from the saddle.} Let $G=\sup|\nabla f|$ over the $r_{\max}$-neighbourhood of $\gamma$, which is finite by (G1). A point $x$ of the tube whose nearest point on $\gamma$ is $\gamma(t)$ with $|\gamma(t)-x^\ast|\ge\rho_0/2$ satisfies $f(x)\ge(1+\delta_0)L-Gr>(1+\delta)L$ for $\delta$ small, because $r=O(\sqrt\delta)$. Such points are not in $S$, and the remaining points lie in $B(x^\ast,\rho_0/2+r)\subset B(x^\ast,\rho_0)$.
+
+\emph{Step 2: a uniform bound.} Write $x=x^\ast+v$. For $\rho_0$ small, inside $B(x^\ast,\rho_0)$ the path can be written as $\gamma=\{(t,g(t))\}$ with $|g(t)|\le C_gt^2$, and Taylor's theorem gives $f(x^\ast+v)/L-1=\tfrac12(av_1^2-b|v_\perp|^2)+E(v)$ with $|E(v)|\le C_3|v|^3$. Points of the tube satisfy $|v_\perp|\le r+C_gv_1^2+O(rv_1)\le2r+C_gv_1^2$. The upper edge of the band then gives
+\[
+\tfrac a2v_1^2\le\delta+\tfrac b2|v_\perp|^2+C_3|v|^3\le\delta+\tfrac b2(2r+C_gv_1^2)^2+C_3(|v_1|+2r+C_gv_1^2)^3 .
+\]
+Choose $\rho_0$ so small that the $O(|v_1|^3)$ and $O(v_1^4)$ terms on the right are at most $\tfrac a4v_1^2$ for $|v_1|\le\rho_0$. Then $\tfrac a4v_1^2\le\delta+O(r^2)=O(\delta)$, so $|v_1|\le C\sqrt\delta$ and $|v_\perp|\le C\sqrt\delta$.
+
+\emph{Step 3: rescaling and the limit.} Put $v_1=\sqrt{2\delta/a}\,z_1$ and $v_\perp=\sqrt{2\delta/b}\,z_\perp$, with Jacobian $(2\delta/a)^{1/2}(2\delta/b)^{(d-1)/2}$. By Step 2 the rescaled set lies in a box $\mathcal K$ that does not depend on $\delta$. The band condition becomes $|z_1^2-|z_\perp|^2+E_\delta(z)|\le1$ with $\sup_{\mathcal K}|E_\delta|=O(\sqrt\delta)$, and, because the nearest point on $\gamma$ is close to $x^\ast$ and $\gamma$ does not intersect itself, the tube condition becomes $|z_\perp|\le R+O(\sqrt\delta)$ on $\mathcal K$. The indicator of the rescaled set converges to that of $\{|z_1^2-|z_\perp|^2|\le1,\ |z_\perp|\le R\}$ at every point outside $\{|z_1^2-|z_\perp|^2|=1\}\cup\{|z_\perp|=R\}$, a null set, and is dominated by $\mathbf 1_{\mathcal K}$. Dominated convergence gives convergence of the volume to $V_d(R)$, which is computed by integrating over $z_1$ first: the section at $z_\perp=y$ has length $2[\sqrt{1+|y|^2}-\sqrt{(|y|^2-1)_+}]$.
+
+(iii) Follows from the closed forms and $\sqrt{R^2+1}-\sqrt{R^2-1}\sim1/R$.
+\end{proof}
+
+\begin{remark}[Direction of the path at the saddle]\label{rem:path}
+Assumption (G2) does not follow from the maximum-bottleneck property, because such paths are not unique. In the local model $f=L+(ax^2-by^2)/2$, every line $y=cx$ with $0<|c|<\sqrt{a/b}$ also attains $\min f=L$ at $x^\ast$. One could instead define $\gamma$ as the two gradient-ascent curves leaving $x^\ast$ towards the two modes, which by the stable manifold theorem are tangent to the eigenvector with positive eigenvalue; the algorithm, however, uses a path in a maximum spanning tree, which is not this curve. We therefore keep (G2) as an assumption. The formula for a path tilted by an angle $\phi$ from $e_1$, and for anisotropic transverse curvature when $d\ge3$, has not been derived.
+\end{remark}
+
+\paragraph{Numerical comparison} Table~\ref{tab:band} compares the local formula with the exact band volume for two unit-variance Gaussians $4\sigma$ apart, using the true density and the true path, at the value $\delta=0.25$ used in practice ($a=3$, $b=1$, $r_\delta=0.71$). The local formula is accurate for $r\lesssim r_\delta$. For larger $r$ the band extends into the shell of the level set $\{f\approx L\}$ and stops growing once it covers the whole shell ($r\ge2$). In the pilot study (grid width $h\approx0.36$, $r=3h\approx1.07$) the band had volume $|S|\approx3.3$, and $(P(S)/|S|)/L$ had median 1.15 (10--90\% range 0.96--1.38) in A1 and 1.09 (0.86--1.40) in A4. These differ from the oracle values because the estimated merge level exceeds $L$ by about 11\% and $\hat f$ has estimation error. A non-oracle version of Proposition~\ref{prop:band} is open.
+
+\begin{table}[h]\centering
+\caption{Saddle-band volume ($\delta=0.25$) for two Gaussians $4\sigma$ apart, true path and true density, against the local formula of Proposition~\ref{prop:band}. $\bar f_S/L$: average density on the band relative to the merge level.}\label{tab:band}
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{3}{c}{$d=2$} & \multicolumn{3}{c}{$d=3$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$r$ & exact & formula & $\bar f_S/L$ & exact & formula & $\bar f_S/L$\\
+\midrule
+0.25 & 0.421 & 0.417 & 1.077 & 0.166 & 0.165 & 1.074\\
+0.50 & 0.912 & 0.880 & 1.056 & 0.744 & 0.716 & 1.043\\
+0.75 & 1.514 & 1.410 & 1.020 & 1.934 & 1.756 & 0.994\\
+1.00 & 2.058 & 1.768 & 1.004 & 3.410 & 2.733 & 0.980\\
+1.50 & 3.377 & 2.244 & 1.012 & 8.760 & 4.575 & 1.009\\
+$\ge2.0$ & 5.368 & -- & 0.987 & 18.59 & -- & 0.972\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Information quantity and the choice of the split proportion}\label{s:gamma}
+
+\paragraph{Design} All values of the frozen configuration were kept except $\rho\in\{0.3,0.5,0.6,0.7,0.8,0.9\}$. For A1 ($d=2$), A4 ($d=3$) and H4 (1:20 imbalance) at $n=2000$ we ran 600 replications per value of $\rho$ with seeds 500000--500599, the same for every $\rho$, so that comparisons between values of $\rho$ are paired. A target split was counted as found if the discovery step produced a candidate whose two children each contained at least 10\% of a disjoint set of true components covering at least 90\% of the points. True regional masses were obtained by integrating $f$ on a $6^d$ sub-grid per cell. The oracle conditional power lower bound $\PD(p_j\le\alpha_m)$, the first BY threshold, was estimated with 20{,}000 multinomial draws (Monte Carlo standard error at most 0.0006 per averaged row). End-to-end (e2e) power counts a failure of the discovery step as a failure. Confidence intervals for e2e power and for paired differences use a replication-level bootstrap (2000 resamples).
+
+\paragraph{Certified rate and oracle bound} In 9774 candidate rows, certification occurred exactly when $p_j\le\alpha_m$, so the pipeline imposes no additional condition. The integration routine used for the main simulation (a midpoint rule on $4^2$ or $3^3$ sub-cells) slightly overstates core masses where the density is concave; in A4 at $\rho=0.5$ the oracle bound fell from 0.678 to 0.672 with the finer grid. After this correction the standardised deviations $(U_k-\E U_k)/\sqrt{\E U_k}$ and $(W-\E W)/\sqrt{\E W}$ had mean indistinguishable from zero in every scenario ($|z|<1.4$). At $\rho=0.5$ the difference between certified rate and oracle bound was $+0.007$ (A1), $-0.015$ (A4) and $-0.013$ (H4), with confidence intervals covering zero. The pooled mean difference over all rows, $-0.010\pm0.007$, is not strictly interpretable because rows for different $\rho$ share the same data sets; we cannot exclude a bias of order 0.01.
+
+\begin{table}[h]\centering
+\caption{Certification rate by normalised information $\min_k\Gamma_k/\log(mH_m/q)$, pooled over A1, A4, H4 and all $\rho$; candidates with $\kappa\le1$ excluded. $\pm$: half-width of a 95\% binomial interval (slightly too narrow, since rows are dependent). This is the table behind Figure~2 of the main paper.}\label{tab:calib}
+\begin{tabular}{lccc}
+\toprule
+$\min_k\Gamma_k/\log(mH_m/q)$ & certified (BY) & oracle lower bound & candidates\\
+\midrule
+$[0,\,0.5)$ & .189 $\pm$ .024 & .196 & 1061\\
+$[0.5,\,0.75)$ & .407 $\pm$ .031 & .437 & 984\\
+$[0.75,\,1)$ & .590 $\pm$ .029 & .604 & 1068\\
+$[1,\,1.25)$ & .708 $\pm$ .029 & .735 & 970\\
+$[1.25,\,1.5)$ & .814 $\pm$ .026 & .825 & 829\\
+$[1.5,\,2)$ & .906 $\pm$ .016 & .906 & 1216\\
+$[2,\,3)$ & .969 $\pm$ .009 & .973 & 1357\\
+$[3,\,5)$ & .996 $\pm$ .004 & .998 & 1178\\
+$\ge5$ & 1.000 & 1.000 & 972\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\caption{Sweep over $\rho$ at $n=2000$ (600 paired replications). e2e: discovered and certified; found: fraction in which discovery produced the target split; $\Delta$e2e: paired difference from $\rho=0.5$; bound: mean lower bound of Theorem~6 (main paper); $\Gamma$, $\mathsf A$, $\mathsf B$: medians of the quantities in Lemma~5 for the weaker side.}\label{tab:rho}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccccccc}
+\toprule
+ & $\rho$ & e2e [95\% CI] & $\Delta$e2e [95\% CI] & found & certified & oracle LB & bound & $\Gamma$ & $\mathsf A$ & $\mathsf B$\\
+\midrule
+A1 & .3 & .672 [.633,.708] & $-.198$ [$-.238$,$-.158$] & 1.000 & .672 & .676 & .001 & 3.59 & 5.86 & 9.06\\
+$d=2$ & .5 & .870 [.843,.897] & -- & 1.000 & .870 & .863 & .119 & 6.31 & 11.36 & 14.59\\
+   & .6 & .848 [.818,.877] & $-.022$ [$-.055$,$+.010$] & 1.000 & .848 & .872 & .258 & 7.53 & 13.69 & 17.29\\
+   & .7 & .873 [.847,.900] & $+.003$ [$-.030$,$+.035$] & .998 & .875 & .885 & .433 & 9.73 & 18.92 & 19.74\\
+   & .8 & .873 [.845,.900] & $+.003$ [$-.032$,$+.037$] & .998 & .875 & .890 & .553 & 11.38 & 25.17 & 20.89\\
+   & .9 & .892 [.865,.915] & $+.022$ [$-.010$,$+.057$] & .985 & .905 & .899 & .699 & 15.82 & 43.19 & 24.74\\
+\midrule
+A4 & .3 & .510 [.472,.552] & $-.147$ [$-.192$,$-.105$] & 1.000 & .510 & .525 & .009 & 2.41 & 7.43 & 3.52\\
+$d=3$ & .5 & .657 [.620,.695] & -- & 1.000 & .657 & .672 & .121 & 3.78 & 11.87 & 5.61\\
+   & .6 & .695 [.657,.733] & $+.038$ [$-.002$,$+.078$] & 1.000 & .695 & .710 & .211 & 4.59 & 14.22 & 6.78\\
+   & .7 & .708 [.673,.743] & $+.052$ [$+.007$,$+.095$] & 1.000 & .708 & .722 & .310 & 5.48 & 17.74 & 7.77\\
+   & .8 & .752 [.717,.787] & $+.095$ [$+.050$,$+.137$] & .998 & .753 & .758 & .374 & 6.16 & 20.28 & 8.82\\
+   & .9 & .727 [.690,.762] & $+.070$ [$+.022$,$+.117$] & .965 & .753 & .751 & .439 & 6.74 & 22.60 & 10.16\\
+\midrule
+H4 & .3 & .408 [.368,.448] & $-.235$ [$-.285$,$-.187$] & .987 & .414 & .439 & .000 & 2.47 & 4.89 & 6.02\\
+1:20 & .5 & .643 [.607,.680] & -- & .948 & .678 & .692 & .000 & 4.10 & 8.74 & 9.46\\
+   & .6 & .643 [.605,.680] & $+.000$ [$-.045$,$+.045$] & .922 & .698 & .727 & .001 & 4.61 & 10.16 & 9.79\\
+   & .7 & .675 [.637,.713] & $+.032$ [$-.017$,$+.078$] & .875 & .771 & .751 & .007 & 5.30 & 12.97 & 10.16\\
+   & .8 & .467 [.427,.510] & $-.177$ [$-.228$,$-.125$] & .598 & .780 & .795 & .025 & 5.92 & 16.10 & 9.98\\
+   & .9 & .012 [.003,.020] & $-.632$ [$-.670$,$-.592$] & .015 & -- & -- & -- & \multicolumn{3}{l}{found in 9 of 600}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading Table~\ref{tab:rho}} In two dimensions no value of $\rho$ improved significantly on the frozen value $0.5$. In H4, $\rho\ge0.8$ lost power because the discovery half became too small to find the small group, while conditional certification kept rising; this is the trade-off described by Proposition~9 of the main paper. Only A4 ($d=3$, supplementary scope) gained from $\rho=0.7$--$0.9$. By the values of $\mathsf A$ and $\mathsf B$, A1 moves from the saddle-limited regime ($\rho\le0.6$) to the core-limited regime ($\rho\ge0.8$), A4 is core-limited for all $\rho$, and H4 lies between the regimes for $\rho\le0.7$. The frozen value $\rho=0.5$ was not changed on the basis of these results.
+
+%======================================================================
+\section{Higher dimensions}\label{s:dim}
+
+The main claim is restricted to $d=2$. In the confirmatory run (Table~1 of the main paper) SC-DENS had no false discoveries in the three-dimensional traps (Gaussian and $t_3$) and certified the true split in 64\% of replications for two Gaussians $4\sigma$ apart in $d=3$ (A4) and 92\% for two Gaussians $5\sigma$ apart in $d=5$ (A6). Table~\ref{tab:rho} shows that A4 is core-limited at every $\rho$: at $\rho=0.5$, $\mathsf B\approx5.6<\mathsf A\approx11.9$, and the regional contrast $\kappa\approx1.37$ is close to one because averaging over a core that holds a fixed fraction of points dilutes the peak more in higher dimension. By Lemma~5 of the main paper, $\Gamma\le\mathsf B$ does not depend on the mass of the band once $\kappa$ is fixed, so enlarging the tube radius helps only through $\kappa$; in the pilot study a radius of $4h$ instead of $3h$ raised A4 from 0.68 to 0.70. Proposition~\ref{prop:band} shows that the band volume does grow with $r$ in $d=3$, so the explanation rests on the core-limited regime rather than on a cap on the band. This is an explanation, not a test; a confirmation would record $\kappa_k$ and $\mathsf B_k$ in a sensitivity run over $r$. Level-based cores or a dimension-dependent $\lambda$ would change the estimand and need a new pilot study.
+
+%======================================================================
+\section{Comparison with SAS PROC MODECLUS: details}\label{s:sas}
+
+\paragraph{Data and settings} The check used the first 100 (U1D, A1) or 50 (H4, T7) data sets of the corresponding cells of the pre-registered benchmark (seeds $7\,000\,000+100\,000\cdot c+i$, with $c$ the benchmark cell index and $i$ the replication). Each data set was rescaled so that the median distance to the $k_0$-th nearest neighbour, $k_0=\lceil n^{0.4}\rceil$, equals one. Our MODECLUS chooses radii as the distances at which a point has on average $\mu_ik_0$ neighbours, with $\mu_i$ geometric from 0.25 to 64 ($i=1,\dots,20$); after rescaling these become the fixed radii $r_i=\mu_i^{1/d}$, so the same list could be passed to the \texttt{R=} option of PROC MODECLUS. On the rescaled data our implementation reproduced the benchmark's MC20 decision for every seed. PROC MODECLUS (SAS 9.4 TS1M9, Linux x64, SAS OnDemand for Academics) was run with \texttt{METHOD=1} and \texttt{METHOD=2}, \texttt{JOIN=}$\alpha$, and \texttt{BY} replication; the number of clusters per radius was read from the \texttt{OUTSUM=} data set (one row per radius and method, including radii with a single cluster). A replication counts as $\hat K\ge2$ if any radius gives at least two clusters, matching MC20.
+
+\paragraph{Results} Table~5 of the main paper gives the rates; Table~\ref{tab:sasci} adds exact upper 95\% bounds for the null cells. Our implementation agreed with \texttt{METHOD=2} on 98.5--100\% of (data set, radius) pairs in every cell. Agreement with \texttt{METHOD=1} was 99.6--100\% in one dimension but 89.7\% (A1) and 90.2\% (H4) in two dimensions; all differences were at intermediate radii ($i=6,\dots,16$), where \texttt{METHOD=1} found fewer clusters on average. The maximum over radii, which drives the decision, was almost unaffected (A1: 0.98 for \texttt{METHOD=1} against 0.99 for \texttt{METHOD=2}), except in the dense-bridge trap T7, where \texttt{METHOD=1} split the density in 54\% of replications and \texttt{METHOD=2} in 26\%.
+
+\begin{table}[h]\centering
+\caption{SAS PROC MODECLUS on one-dimensional uniform data: share of replications with $\hat K\ge2$ and exact (Clopper--Pearson) upper 95\% bound; 100 replications per cell.}\label{tab:sasci}
+\begin{tabular}{lcccc}
+\toprule
+$n$ & $\alpha$ & \texttt{METHOD=1} [upper] & \texttt{METHOD=2} [upper] & ours\\
+\midrule
+50 & 0.05 & 0.02 [0.070] & 0.02 [0.070] & 0.02\\
+50 & 0.10 & 0.05 [0.113] & 0.06 [0.126] & 0.09\\
+200 & 0.05 & 0.00 [0.036] & 0.00 [0.036] & 0.00\\
+200 & 0.10 & 0.03 [0.085] & 0.02 [0.070] & 0.03\\
+1000 & 0.05 & 0.02 [0.070] & 0.01 [0.054] & 0.01\\
+1000 & 0.10 & 0.07 [0.139] & 0.06 [0.126] & 0.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
