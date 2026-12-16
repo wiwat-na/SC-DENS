@@ -1,0 +1,16 @@
+d=2: r, vol(S) exact, quadratic model, mean f on S / L
+  r=0.25  exact= 0.4208  quad= 0.4166  ratio=1.077
+  r=0.50  exact= 0.9119  quad= 0.8802  ratio=1.056
+  r=0.75  exact= 1.5137  quad= 1.4095  ratio=1.020
+  r=1.00  exact= 2.0581  quad= 1.7683  ratio=1.004
+  r=1.50  exact= 3.3771  quad= 2.2443  ratio=1.012
+  r=2.00  exact= 5.3679  quad= 2.5777  ratio=0.987
+  r=3.00  exact= 5.3679  quad= 3.0464  ratio=0.987
+d=3: r, vol(S) exact, quadratic model, mean f on S / L
+  r=0.25  exact= 0.1657  quad= 0.1652  ratio=1.074
+  r=0.50  exact= 0.7444  quad= 0.7158  ratio=1.043
+  r=0.75  exact= 1.9339  quad= 1.7558  ratio=0.994
+  r=1.00  exact= 3.4101  quad= 2.7328  ratio=0.980
+  r=1.50  exact= 8.7600  quad= 4.5751  ratio=1.009
+  r=2.00  exact=18.5857  quad= 6.3954  ratio=0.972
+  r=3.00  exact=18.5857  quad=10.0264  ratio=0.972

@@ -4,6 +4,11 @@ benchmark-v2 pre-registration was frozen (experiments/v2/FROZEN.sha256, 12 Dec 2
 The only edits made for publication are the hard-coded absolute paths of the original
 workspace, replaced by repository-relative paths. This script undoes exactly those edits
 in memory before hashing, so a match shows that nothing else changed.
+Since draft 0.3 it also checks experiments/v3/FROZEN.sha256 (15 Dec 2026), whose only publication edit is the
+renaming of the workspace folders sc-dens-experiments -> experiments and sc-dens-prototype -> prototype in
+exp_v3.py.
+Since draft 0.4 it also checks experiments/v4/FROZEN.sha256 (16 Dec 2026; no publication edits) and that the
+first version of experiments/v4/PREREG_v4.md (FROZEN_initial.sha256) is a prefix of the current one.
 Usage: python scripts/verify_frozen.py"""
 import hashlib, os, sys
 
@@ -49,4 +54,37 @@ for line in open(os.path.join(ROOT, "experiments/v2/FROZEN.sha256")):
     good = hashlib.sha256(data).hexdigest() == h
     ok &= good
     print(("OK      " if good else "CHANGED ") + rel)
+
+# ---- v3 (draft 0.3 revision experiments)
+for line in open(os.path.join(ROOT, "experiments/v3/FROZEN.sha256")):
+    parts = line.split()
+    if len(parts) != 2 or len(parts[0]) != 64:
+        continue
+    h, name = parts
+    rel = "experiments/v3/" + name
+    data = open(os.path.join(ROOT, rel), "rb").read()
+    if name == "code/exp_v3.py":
+        data = data.replace(b'"experiments"', b'"sc-dens-experiments"').replace(b'"prototype"', b'"sc-dens-prototype"')
+    good = hashlib.sha256(data).hexdigest() == h
+    ok &= good
+    print(("OK      " if good else "CHANGED ") + rel)
+# ---- v4 (draft 0.4 calibration and coverage re-runs); files are unchanged in the repository
+V4 = os.path.join(ROOT, "experiments", "v4")
+for line in open(os.path.join(V4, "FROZEN.sha256")):
+    parts = line.split()
+    if len(parts) != 2 or len(parts[0]) != 64:
+        continue
+    h, name = parts
+    good = hashlib.sha256(open(os.path.join(V4, name), "rb").read()).hexdigest() == h
+    ok &= good
+    print(("OK      " if good else "CHANGED ") + "experiments/v4/" + name)
+for line in open(os.path.join(V4, "FROZEN_initial.sha256")):
+    h, name = line.split()
+    data = open(os.path.join(V4, name), "rb").read()
+    if name == "PREREG_v4.md":
+        data = data[:data.index(b"\n## Addendum")]
+    good = hashlib.sha256(data).hexdigest() == h
+    ok &= good
+    print(("OK      " if good else "CHANGED ") + "experiments/v4/" + name + " (initial freeze)")
+
 sys.exit(0 if ok else 1)
