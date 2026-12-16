@@ -43,15 +43,16 @@ axs[1].text(2.0, -3.2, f"$p_j$ = {res['p']:.1e},  ratio = {res['ratio_hat']:.2f}
 fig.tight_layout(); fig.savefig(OUT + "fig1_geometry.pdf"); plt.close(fig)
 print("fig1", res)
 
-# ---- Fig 2: Gamma calibration (sc_dens_theorems v0.2, Table tab:calib)
+# ---- Fig 2: Gamma calibration (draft 0.3: seed-block bootstrap intervals, results/v3/fig2_seedblock_bootstrap.json)
+import json as _json
+_F = _json.load(open(os.path.join(_ROOT, "results", "v3", "fig2_seedblock_bootstrap.json")))
 bins = ["[0,.5)", "[.5,.75)", "[.75,1)", "[1,1.25)", "[1.25,1.5)", "[1.5,2)", "[2,3)", "[3,5)", "≥5"]
-cert = [.189, .407, .590, .708, .814, .906, .969, .996, 1.0]
-hw = [.024, .031, .029, .029, .026, .016, .009, .004, 0]
-orc = [.196, .437, .604, .735, .825, .906, .973, .998, 1.0]
+cert = np.array([b["cert"] for b in _F]); lo = np.array([b["ci"][0] for b in _F]); hi = np.array([b["ci"][1] for b in _F])
+orc = [b["oracle"] for b in _F]
 fig, ax = plt.subplots(figsize=(5.0, 2.8))
 x = np.arange(len(bins))
-ax.errorbar(x, cert, yerr=hw, fmt="o", ms=5, color=BLUE, ecolor=BLUE, elinewidth=1.2, capsize=0, label="certified (BY)")
-ax.plot(x, orc, "s", ms=4, mfc="white", mec=ORANGE, mew=1.4, label="oracle lower bound")
+ax.errorbar(x, cert, yerr=[cert - lo, hi - cert], fmt="o", ms=5, color=BLUE, ecolor=BLUE, elinewidth=1.2, capsize=0, label="certified (BY)")
+ax.plot(x, orc, "s", ms=4, mfc="white", mec=ORANGE, mew=1.4, label="oracle reference (first BY threshold)")
 ax.set_xticks(x, bins, fontsize=8); ax.set_ylim(0, 1.04)
 ax.set_xlabel(r"$\min_k \Gamma_{jk} / \log(m H_m / q)$"); ax.set_ylabel("certification rate")
 ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)

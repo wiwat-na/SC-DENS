@@ -1,11 +1,11 @@
-%% Supplementary material for the SC-DENS manuscript (CSDA). Draft 0.2, 14 December 2026.
-%% Build: pdflatex supp; bibtex supp; pdflatex supp; pdflatex supp
-%% Cross-references to the main paper are hard-coded (Lemma 5, Theorem 6, Proposition 9, Section 4.3, Tables 1 and 5, Figure 2): recheck after renumbering.
+%% Supplementary material for the SC-DENS manuscript (CSDA). Draft 0.4, 16 December 2026 (draft 0.3 kept as supp_draft0.3.tex).
+%% Build: pdflatex supp; pdflatex supp
+%% Cross-references to the main paper are hard-coded for draft 0.3 (Lemma 5, Theorem 6, Proposition 10, Section 4.3, Section 5.6, Tables 2, 5 and 7, Figure 2): recheck after renumbering.
 %% Sources: sc-dens-theory/sc_dens_theorems.tex (draft 0.2, Sections 3 and 5), sc-dens-experiments/sas_check/.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
-\usepackage{booktabs,array}
+\usepackage{booktabs,array,longtable}
 \usepackage{xcolor}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
@@ -24,9 +24,11 @@
 \newcommand{\PD}{\mathbb{P}_{D}}
 \newcommand{\Bin}{\mathrm{Bin}}
 \newcommand{\kl}{\mathrm{kl}}
+\newcommand{\Isad}{I^{\mathrm{sad}}}
+\newcommand{\Icore}{I^{\mathrm{core}}}
 \newcommand{\R}{\mathbb{R}}
 
-\title{Supplementary material for\\ ``Certifying density-based cluster splits with exact finite-sample validity: a sample-splitting mode-versus-saddle test with split-level false discovery rate control''}
+\title{Supplementary material for\\ ``Certifying density-based cluster splits: a sample-splitting mode-versus-saddle test with false discovery rate control''}
 \author{Wiwat Sriphum and Mehtabhorn Obthong}
 \date{}
 
@@ -45,9 +47,9 @@ This section gives the full statement and proof of the band-volume result summar
 \begin{proposition}[Saddle-band volume, oracle]\label{prop:band}
 Assume:
 \begin{itemize}
-\item[(G1)] $f\in C^3$ in a neighbourhood of the saddle $x^\ast$, where $f(x^\ast)=L$, and $f\in C^1$ on a compact neighbourhood of the whole path $\gamma$. In coordinates in which $e_1$ is the tangent of $\gamma$ at $x^\ast$, $\nabla^2f(x^\ast)=L\,\mathrm{diag}(a,-b,\dots,-b)$ with $a,b>0$ (one positive eigenvalue, that is, Morse index $d-1$ of $f$, and isotropic transverse curvature).
-\item[(G2)] $\gamma$ is a non-self-intersecting $C^2$ curve joining $A_1$ and $A_2$ through $x^\ast$ and tangent to $e_1$ at $x^\ast$ (a separate assumption; see Remark~\ref{rem:path}).
-\item[(G3)] There are $\rho_0,\delta_0>0$ such that $f(\gamma(t))\ge(1+\delta_0)L$ whenever $|\gamma(t)-x^\ast|\ge\rho_0/2$.
+\item[(G1)] $f\in C^3$ in a neighbourhood of the saddle $x^\ast$, where $f(x^\ast)=L>0$ and $\nabla f(x^\ast)=0$, and $f\in C^1$ on a compact neighbourhood of the whole path $\gamma$. In coordinates in which $e_1$ is the tangent of $\gamma$ at $x^\ast$, $\nabla^2f(x^\ast)=L\,\mathrm{diag}(a,-b,\dots,-b)$ with $a,b>0$ (one positive eigenvalue, that is, Morse index $d-1$ of $f$, and isotropic transverse curvature).
+\item[(G2)] $\gamma$ is a compact, embedded (non-self-intersecting) $C^2$ curve joining $A_1$ and $A_2$ through $x^\ast$ and tangent to $e_1$ at $x^\ast$ (a separate assumption; see Remark~\ref{rem:path}).
+\item[(G3)] (Isolation) $x^\ast$ is the only point of $\gamma$ at which $f=L$, and $f>L$ at every other point of $\gamma$.
 \item[(G4)] $S_{r,\delta}=\{x:\mathrm{dist}(x,\gamma)\le r,\ |f(x)/L-1|\le\delta\}$.
 \end{itemize}
 Then:
@@ -70,11 +72,13 @@ V_3(R)=\tfrac{4\pi}{3}\bigl[(R^2+1)^{3/2}-1-(R^2-1)_+^{3/2}\bigr].
 \begin{proof}
 (i) On $S$, $(1-\delta)L\le f\le(1+\delta)L$; integrate.
 
-(ii) \emph{Step 1: points far from the saddle.} Let $G=\sup|\nabla f|$ over the $r_{\max}$-neighbourhood of $\gamma$, which is finite by (G1). A point $x$ of the tube whose nearest point on $\gamma$ is $\gamma(t)$ with $|\gamma(t)-x^\ast|\ge\rho_0/2$ satisfies $f(x)\ge(1+\delta_0)L-Gr>(1+\delta)L$ for $\delta$ small, because $r=O(\sqrt\delta)$. Such points are not in $S$, and the remaining points lie in $B(x^\ast,\rho_0/2+r)\subset B(x^\ast,\rho_0)$.
+(ii) \emph{Step 0: a gap away from the saddle.} By (G2)--(G3), for every $\rho_0>0$ the set $\gamma_{\rho_0}=\{\gamma(t):|\gamma(t)-x^\ast|\ge\rho_0/2\}$ is compact and $f>L$ on it, so by continuity there is $\delta_0(\rho_0)>0$ with $f\ge(1+\delta_0(\rho_0))L$ on $\gamma_{\rho_0}$. Draft~0.2 assumed such a gap for one fixed $\rho_0$ and then shrank $\rho_0$ in Step~2, which does not follow: a second point of $\gamma$ at the merge level inside the original neighbourhood would violate the gap for the smaller $\rho_0$. Under (G3) the gap holds for every $\rho_0$, so Step~2 may shrink $\rho_0$ freely; $\delta_0$ then depends on $\rho_0$, which is fixed before $\delta\to0$.
 
-\emph{Step 2: a uniform bound.} Write $x=x^\ast+v$. For $\rho_0$ small, inside $B(x^\ast,\rho_0)$ the path can be written as $\gamma=\{(t,g(t))\}$ with $|g(t)|\le C_gt^2$, and Taylor's theorem gives $f(x^\ast+v)/L-1=\tfrac12(av_1^2-b|v_\perp|^2)+E(v)$ with $|E(v)|\le C_3|v|^3$. Points of the tube satisfy $|v_\perp|\le r+C_gv_1^2+O(rv_1)\le2r+C_gv_1^2$. The upper edge of the band then gives
+\emph{Step 1: points far from the saddle.} Let $G=\sup|\nabla f|$ over the $r_{\max}$-neighbourhood of $\gamma$, which is finite by (G1). A point $x$ of the tube whose nearest point on $\gamma$ is $\gamma(t)$ with $|\gamma(t)-x^\ast|\ge\rho_0/2$ satisfies $f(x)\ge(1+\delta_0(\rho_0))L-Gr>(1+\delta)L$ for $\delta$ small, because $r=O(\sqrt\delta)$. Such points are not in $S$, and the remaining points lie in $B(x^\ast,\rho_0/2+r)\subset B(x^\ast,\rho_0)$.
+
+\emph{Step 2: a uniform bound.} Write $x=x^\ast+v$. For $\rho_0$ small, inside $B(x^\ast,\rho_0)$ the path can be written as $\gamma=\{(t,g(t))\}$ with $|g(t)|\le C_gt^2$, and Taylor's theorem gives $f(x^\ast+v)/L-1=\tfrac12(av_1^2-b|v_\perp|^2)+E(v)$ with $|E(v)|\le C_3|v|^3$. Points of the tube satisfy $|v_\perp|\le r+C_g(|v_1|+r)^2\le r+2C_gv_1^2+2C_gr^2\le2r+C'v_1^2$ with $C'=2C_g$, for $r\le1/(2C_g)$. The upper edge of the band then gives
 \[
-\tfrac a2v_1^2\le\delta+\tfrac b2|v_\perp|^2+C_3|v|^3\le\delta+\tfrac b2(2r+C_gv_1^2)^2+C_3(|v_1|+2r+C_gv_1^2)^3 .
+\tfrac a2v_1^2\le\delta+\tfrac b2|v_\perp|^2+C_3|v|^3\le\delta+\tfrac b2(2r+C'v_1^2)^2+C_3(|v_1|+2r+C'v_1^2)^3 .
 \]
 Choose $\rho_0$ so small that the $O(|v_1|^3)$ and $O(v_1^4)$ terms on the right are at most $\tfrac a4v_1^2$ for $|v_1|\le\rho_0$. Then $\tfrac a4v_1^2\le\delta+O(r^2)=O(\delta)$, so $|v_1|\le C\sqrt\delta$ and $|v_\perp|\le C\sqrt\delta$.
 
@@ -83,11 +87,15 @@ Choose $\rho_0$ so small that the $O(|v_1|^3)$ and $O(v_1^4)$ terms on the right
 (iii) Follows from the closed forms and $\sqrt{R^2+1}-\sqrt{R^2-1}\sim1/R$.
 \end{proof}
 
+\begin{remark}[Several saddles; large $R$]\label{rem:multi}
+If $\gamma$ meets the merge level at finitely many isolated non-degenerate saddles, Steps~0--3 apply in a neighbourhood of each, and the band volume is the sum of the local contributions; we have not written out this case, and paths that meet the level along an arc are not covered. The large-$R$ expansions in (iii) describe the local model only: (ii) is a limit as $\delta\to0$ with $R$ fixed, not a uniform limit, and they say nothing about the empirical band, which is built from $\hat f$, an estimated level and a grid.
+\end{remark}
+
 \begin{remark}[Direction of the path at the saddle]\label{rem:path}
 Assumption (G2) does not follow from the maximum-bottleneck property, because such paths are not unique. In the local model $f=L+(ax^2-by^2)/2$, every line $y=cx$ with $0<|c|<\sqrt{a/b}$ also attains $\min f=L$ at $x^\ast$. One could instead define $\gamma$ as the two gradient-ascent curves leaving $x^\ast$ towards the two modes, which by the stable manifold theorem are tangent to the eigenvector with positive eigenvalue; the algorithm, however, uses a path in a maximum spanning tree, which is not this curve. We therefore keep (G2) as an assumption. The formula for a path tilted by an angle $\phi$ from $e_1$, and for anisotropic transverse curvature when $d\ge3$, has not been derived.
 \end{remark}
 
-\paragraph{Numerical comparison} Table~\ref{tab:band} compares the local formula with the exact band volume for two unit-variance Gaussians $4\sigma$ apart, using the true density and the true path, at the value $\delta=0.25$ used in practice ($a=3$, $b=1$, $r_\delta=0.71$). The local formula is accurate for $r\lesssim r_\delta$. For larger $r$ the band extends into the shell of the level set $\{f\approx L\}$ and stops growing once it covers the whole shell ($r\ge2$). In the pilot study (grid width $h\approx0.36$, $r=3h\approx1.07$) the band had volume $|S|\approx3.3$, and $(P(S)/|S|)/L$ had median 1.15 (10--90\% range 0.96--1.38) in A1 and 1.09 (0.86--1.40) in A4. These differ from the oracle values because the estimated merge level exceeds $L$ by about 11\% and $\hat f$ has estimation error. A non-oracle version of Proposition~\ref{prop:band} is open.
+\paragraph{Numerical comparison} Table~\ref{tab:band} compares the local formula with the exact band volume for two unit-variance Gaussians $4\sigma$ apart, using the true density and the true path, at the value $\delta=0.25$ used in practice ($a=3$, $b=1$, $r_\delta=0.71$). The local formula is accurate for $r\lesssim r_\delta$. For larger $r$ the band extends into the shell of the level set $\{f\approx L\}$ and stops growing once it covers the whole shell ($r\ge2$). In the pilot study (grid width $h\approx0.36$, $r=3h\approx1.07$) the band had volume $|S|\approx3.3$, and $(P(S)/|S|)/L$ had median 1.15 (10--90\% range 0.96--1.38) in A1 and 1.09 (0.86--1.40) in A4. These differ from the oracle values because the estimated merge level exceeds $L$ by about 11\% and $\hat f$ has estimation error. A non-oracle version of Proposition~\ref{prop:band} is open; Proposition~9 of the main paper gives a deterministic bound on the band average on an event of uniform accuracy. At $r=1.5$ the formula underestimates the exact volume by 33.6\% ($d=2$: 2.244 against 3.377) and by 47.8\% ($d=3$: 4.575 against 8.760). The formula was not used to choose $r$ in the frozen configuration, and we do not claim that it is accurate at $\delta=0.25$.
 
 \begin{table}[h]\centering
 \caption{Saddle-band volume ($\delta=0.25$) for two Gaussians $4\sigma$ apart, true path and true density, against the local formula of Proposition~\ref{prop:band}. $\bar f_S/L$: average density on the band relative to the merge level.}\label{tab:band}
@@ -112,33 +120,33 @@ $\ge2.0$ & 5.368 & -- & 0.987 & 18.59 & -- & 0.972\\
 
 \paragraph{Design} All values of the frozen configuration were kept except $\rho\in\{0.3,0.5,0.6,0.7,0.8,0.9\}$. For A1 ($d=2$), A4 ($d=3$) and H4 (1:20 imbalance) at $n=2000$ we ran 600 replications per value of $\rho$ with seeds 500000--500599, the same for every $\rho$, so that comparisons between values of $\rho$ are paired. A target split was counted as found if the discovery step produced a candidate whose two children each contained at least 10\% of a disjoint set of true components covering at least 90\% of the points. True regional masses were obtained by integrating $f$ on a $6^d$ sub-grid per cell. The oracle conditional power lower bound $\PD(p_j\le\alpha_m)$, the first BY threshold, was estimated with 20{,}000 multinomial draws (Monte Carlo standard error at most 0.0006 per averaged row). End-to-end (e2e) power counts a failure of the discovery step as a failure. Confidence intervals for e2e power and for paired differences use a replication-level bootstrap (2000 resamples).
 
-\paragraph{Certified rate and oracle bound} In 9774 candidate rows, certification occurred exactly when $p_j\le\alpha_m$, so the pipeline imposes no additional condition. The integration routine used for the main simulation (a midpoint rule on $4^2$ or $3^3$ sub-cells) slightly overstates core masses where the density is concave; in A4 at $\rho=0.5$ the oracle bound fell from 0.678 to 0.672 with the finer grid. After this correction the standardised deviations $(U_k-\E U_k)/\sqrt{\E U_k}$ and $(W-\E W)/\sqrt{\E W}$ had mean indistinguishable from zero in every scenario ($|z|<1.4$). At $\rho=0.5$ the difference between certified rate and oracle bound was $+0.007$ (A1), $-0.015$ (A4) and $-0.013$ (H4), with confidence intervals covering zero. The pooled mean difference over all rows, $-0.010\pm0.007$, is not strictly interpretable because rows for different $\rho$ share the same data sets; we cannot exclude a bias of order 0.01.
+\paragraph{Certified rate and oracle reference} The oracle quantity $\PD(p_j\le\alpha_m)$ is, for each candidate, the probability of passing the first BY threshold; averaged over candidates it is a reference for the observed rate, not a lower bound on the rate in any finite sample. Its Monte Carlo error (20{,}000 draws) is separate from the sampling error of the observed rate. In 9774 candidate rows, certification occurred exactly when $p_j\le\alpha_m$, so the pipeline imposes no additional condition. The integration routine used for the main simulation (a midpoint rule on $4^2$ or $3^3$ sub-cells) slightly overstates core masses where the density is concave; in A4 at $\rho=0.5$ the oracle bound fell from 0.678 to 0.672 with the finer grid. After this correction the standardised deviations $(U_k-\E U_k)/\sqrt{\E U_k}$ and $(W-\E W)/\sqrt{\E W}$ had mean indistinguishable from zero in every scenario ($|z|<1.4$). At $\rho=0.5$ the difference between certified rate and oracle bound was $+0.007$ (A1), $-0.015$ (A4) and $-0.013$ (H4), with confidence intervals covering zero. The pooled mean difference over all rows, $-0.010\pm0.007$, is not strictly interpretable because rows for different $\rho$ share the same data sets; we cannot exclude a bias of order 0.01. In draft~0.2, Table~\ref{tab:calib} and Figure~2 used binomial intervals that treated candidates as independent; they now come from a bootstrap that resamples whole seed blocks (every candidate and every $\rho$ of a seed; 4000 resamples), with 9635 candidates with $\kappa>1$ in 600 seed blocks. With these intervals the difference between observed rate and reference covers zero in eight of nine bins; in $[0.5,0.75)$ it is $-0.030$ $[-0.061,0.002]$.
 
 \begin{table}[h]\centering
-\caption{Certification rate by normalised information $\min_k\Gamma_k/\log(mH_m/q)$, pooled over A1, A4, H4 and all $\rho$; candidates with $\kappa\le1$ excluded. $\pm$: half-width of a 95\% binomial interval (slightly too narrow, since rows are dependent). This is the table behind Figure~2 of the main paper.}\label{tab:calib}
-\begin{tabular}{lccc}
+\caption{Certification rate by normalised information $\min_k\Gamma_k/\log(mH_m/q)$, pooled over A1, A4, H4 and all $\rho$; candidates with $\kappa\le1$ excluded. Intervals: 95\% percentile intervals from a bootstrap over seed blocks. This is the table behind Figure~2 of the main paper.}\label{tab:calib}
+\begin{tabular}{lcccc}
 \toprule
-$\min_k\Gamma_k/\log(mH_m/q)$ & certified (BY) & oracle lower bound & candidates\\
+$\min_k\Gamma_k/\log(mH_m/q)$ & certified (BY) & oracle reference & difference & candidates\\
 \midrule
-$[0,\,0.5)$ & .189 $\pm$ .024 & .196 & 1061\\
-$[0.5,\,0.75)$ & .407 $\pm$ .031 & .437 & 984\\
-$[0.75,\,1)$ & .590 $\pm$ .029 & .604 & 1068\\
-$[1,\,1.25)$ & .708 $\pm$ .029 & .735 & 970\\
-$[1.25,\,1.5)$ & .814 $\pm$ .026 & .825 & 829\\
-$[1.5,\,2)$ & .906 $\pm$ .016 & .906 & 1216\\
-$[2,\,3)$ & .969 $\pm$ .009 & .973 & 1357\\
-$[3,\,5)$ & .996 $\pm$ .004 & .998 & 1178\\
-$\ge5$ & 1.000 & 1.000 & 972\\
+$[0,\,0.5)$ & .189 [.165, .213] & .196 & $-.008$ [$-.030$, $+.016$] & 1061\\
+$[0.5,\,0.75)$ & .407 [.375, .439] & .437 & $-.030$ [$-.061$, $+.002$] & 984\\
+$[0.75,\,1)$ & .590 [.559, .621] & .604 & $-.014$ [$-.045$, $+.017$] & 1068\\
+$[1,\,1.25)$ & .708 [.678, .737] & .735 & $-.027$ [$-.057$, $+.002$] & 970\\
+$[1.25,\,1.5)$ & .814 [.787, .841] & .825 & $-.011$ [$-.038$, $+.015$] & 829\\
+$[1.5,\,2)$ & .906 [.888, .923] & .906 & $+.000$ [$-.019$, $+.017$] & 1216\\
+$[2,\,3)$ & .969 [.958, .979] & .973 & $-.004$ [$-.015$, $+.006$] & 1357\\
+$[3,\,5)$ & .996 [.992, .999] & .998 & $-.002$ [$-.006$, $+.001$] & 1178\\
+$\ge5$ & 1.000 & 1.000 & 0 & 972\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h]\centering\footnotesize
-\caption{Sweep over $\rho$ at $n=2000$ (600 paired replications). e2e: discovered and certified; found: fraction in which discovery produced the target split; $\Delta$e2e: paired difference from $\rho=0.5$; bound: mean lower bound of Theorem~6 (main paper); $\Gamma$, $\mathsf A$, $\mathsf B$: medians of the quantities in Lemma~5 for the weaker side.}\label{tab:rho}
+\caption{Sweep over $\rho$ at $n=2000$ (600 paired replications; exploratory, intervals not adjusted for multiplicity). e2e: discovered and certified; found: fraction in which discovery produced the target split; certified: conditional rate given found; $\Delta$e2e: paired difference from $\rho=0.5$; oracle LB: averaged reference $\PD(p_j\le\alpha_m)$; bound: mean lower bound of Theorem~6 (main paper); $\Gamma$, $\Isad$, $\Icore$: medians of the quantities in Lemma~5 for the weaker side. $^\dagger$ exact 95\% interval 0.40--0.97; too few cases for a stable rate.}\label{tab:rho}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llccccccccc}
 \toprule
- & $\rho$ & e2e [95\% CI] & $\Delta$e2e [95\% CI] & found & certified & oracle LB & bound & $\Gamma$ & $\mathsf A$ & $\mathsf B$\\
+ & $\rho$ & e2e [95\% CI] & $\Delta$e2e [95\% CI] & found & certified & oracle LB & bound & $\Gamma$ & $\Isad$ & $\Icore$\\
 \midrule
 A1 & .3 & .672 [.633,.708] & $-.198$ [$-.238$,$-.158$] & 1.000 & .672 & .676 & .001 & 3.59 & 5.86 & 9.06\\
 $d=2$ & .5 & .870 [.843,.897] & -- & 1.000 & .870 & .863 & .119 & 6.31 & 11.36 & 14.59\\
@@ -159,24 +167,24 @@ H4 & .3 & .408 [.368,.448] & $-.235$ [$-.285$,$-.187$] & .987 & .414 & .439 & .0
    & .6 & .643 [.605,.680] & $+.000$ [$-.045$,$+.045$] & .922 & .698 & .727 & .001 & 4.61 & 10.16 & 9.79\\
    & .7 & .675 [.637,.713] & $+.032$ [$-.017$,$+.078$] & .875 & .771 & .751 & .007 & 5.30 & 12.97 & 10.16\\
    & .8 & .467 [.427,.510] & $-.177$ [$-.228$,$-.125$] & .598 & .780 & .795 & .025 & 5.92 & 16.10 & 9.98\\
-   & .9 & .012 [.003,.020] & $-.632$ [$-.670$,$-.592$] & .015 & -- & -- & -- & \multicolumn{3}{l}{found in 9 of 600}\\
+   & .9 & .012 [.003,.020] & $-.632$ [$-.670$,$-.592$] & .015 & 7/9$^\dagger$ & -- & -- & \multicolumn{3}{l}{found in 9 of 600}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Reading Table~\ref{tab:rho}} In two dimensions no value of $\rho$ improved significantly on the frozen value $0.5$. In H4, $\rho\ge0.8$ lost power because the discovery half became too small to find the small group, while conditional certification kept rising; this is the trade-off described by Proposition~9 of the main paper. Only A4 ($d=3$, supplementary scope) gained from $\rho=0.7$--$0.9$. By the values of $\mathsf A$ and $\mathsf B$, A1 moves from the saddle-limited regime ($\rho\le0.6$) to the core-limited regime ($\rho\ge0.8$), A4 is core-limited for all $\rho$, and H4 lies between the regimes for $\rho\le0.7$. The frozen value $\rho=0.5$ was not changed on the basis of these results.
+\paragraph{Reading Table~\ref{tab:rho}} In two dimensions no value of $\rho$ improved significantly on the frozen value $0.5$. In H4, $\rho\ge0.8$ lost power because the discovery half became too small to find the small group, while conditional certification kept rising; this is the trade-off described by Proposition~10 of the main paper, which concerns a bound under an unproven assumption and does not identify an optimal $\rho$. Only A4 ($d=3$, supplementary scope) gained from $\rho=0.7$--$0.9$. By the values of $\Isad$ and $\Icore$, A1 moves from the saddle-limited regime ($\rho\le0.6$) to the core-limited regime ($\rho\ge0.8$), A4 is core-limited for all $\rho$, and H4 lies between the regimes for $\rho\le0.7$. The frozen value $\rho=0.5$ was not changed on the basis of these results.
 
 %======================================================================
 \section{Higher dimensions}\label{s:dim}
 
-The main claim is restricted to $d=2$. In the confirmatory run (Table~1 of the main paper) SC-DENS had no false discoveries in the three-dimensional traps (Gaussian and $t_3$) and certified the true split in 64\% of replications for two Gaussians $4\sigma$ apart in $d=3$ (A4) and 92\% for two Gaussians $5\sigma$ apart in $d=5$ (A6). Table~\ref{tab:rho} shows that A4 is core-limited at every $\rho$: at $\rho=0.5$, $\mathsf B\approx5.6<\mathsf A\approx11.9$, and the regional contrast $\kappa\approx1.37$ is close to one because averaging over a core that holds a fixed fraction of points dilutes the peak more in higher dimension. By Lemma~5 of the main paper, $\Gamma\le\mathsf B$ does not depend on the mass of the band once $\kappa$ is fixed, so enlarging the tube radius helps only through $\kappa$; in the pilot study a radius of $4h$ instead of $3h$ raised A4 from 0.68 to 0.70. Proposition~\ref{prop:band} shows that the band volume does grow with $r$ in $d=3$, so the explanation rests on the core-limited regime rather than on a cap on the band. This is an explanation, not a test; a confirmation would record $\kappa_k$ and $\mathsf B_k$ in a sensitivity run over $r$. Level-based cores or a dimension-dependent $\lambda$ would change the estimand and need a new pilot study.
+The main claim is restricted to $d=2$. In the confirmatory run (Table~2 of the main paper) SC-DENS had no false discoveries in the three-dimensional traps (Gaussian and $t_3$) and certified the true split in 64\% of replications for two Gaussians $4\sigma$ apart in $d=3$ (A4) and 92\% for two Gaussians $5\sigma$ apart in $d=5$ (A6). Table~\ref{tab:rho} shows that A4 is core-limited at every $\rho$: at $\rho=0.5$, $\Icore\approx5.6<\Isad\approx11.9$, and the regional contrast $\kappa\approx1.37$ is close to one because averaging over a core that holds a fixed fraction of points dilutes the peak more in higher dimension. By Lemma~5 of the main paper, $\Gamma\le\Icore$ does not depend on the mass of the band once $\kappa$ is fixed, so enlarging the tube radius helps only through $\kappa$; in the pilot study a radius of $4h$ instead of $3h$ raised A4 from 0.68 to 0.70. Proposition~\ref{prop:band} shows that the band volume does grow with $r$ in $d=3$, so the explanation rests on the core-limited regime rather than on a cap on the band. This is an explanation, not a test; a confirmation would record $\kappa_k$ and $\Icore_k$ in a sensitivity run over $r$. Level-based cores or a dimension-dependent $\lambda$ would change the estimand and need a new pilot study.
 
 %======================================================================
 \section{Comparison with SAS PROC MODECLUS: details}\label{s:sas}
 
-\paragraph{Data and settings} The check used the first 100 (U1D, A1) or 50 (H4, T7) data sets of the corresponding cells of the pre-registered benchmark (seeds $7\,000\,000+100\,000\cdot c+i$, with $c$ the benchmark cell index and $i$ the replication). Each data set was rescaled so that the median distance to the $k_0$-th nearest neighbour, $k_0=\lceil n^{0.4}\rceil$, equals one. Our MODECLUS chooses radii as the distances at which a point has on average $\mu_ik_0$ neighbours, with $\mu_i$ geometric from 0.25 to 64 ($i=1,\dots,20$); after rescaling these become the fixed radii $r_i=\mu_i^{1/d}$, so the same list could be passed to the \texttt{R=} option of PROC MODECLUS. On the rescaled data our implementation reproduced the benchmark's MC20 decision for every seed. PROC MODECLUS (SAS 9.4 TS1M9, Linux x64, SAS OnDemand for Academics) was run with \texttt{METHOD=1} and \texttt{METHOD=2}, \texttt{JOIN=}$\alpha$, and \texttt{BY} replication; the number of clusters per radius was read from the \texttt{OUTSUM=} data set (one row per radius and method, including radii with a single cluster). A replication counts as $\hat K\ge2$ if any radius gives at least two clusters, matching MC20.
+\paragraph{Data and settings} The check used the first 100 (U1D, A1) or 50 (H4, T7) data sets of the corresponding cells of the pre-registered benchmark (seeds $7\,000\,000+100\,000\cdot c+i$, with $c$ the benchmark cell index and $i$ the replication). Each data set was rescaled so that the median distance $s$ to the $k_0$-th nearest neighbour, $k_0=\max(10,\mathrm{round}(n^{0.4}))$, equals one. Our MODECLUS defines its radii directly as $r_i=s\,\mu_i^{1/d}$, with $\mu_i$ geometric from 0.25 to 64 ($i=1,\dots,20$; function \texttt{modeclus} in \texttt{experiments/code/baselines.py}). Draft~0.2 described these radii as those at which a point has on average $\mu_ik_0$ neighbours; that description holds only approximately, where the density is locally uniform, and is not the rule the code uses. With the actual rule the rescaled radii are exactly $\mu_i^{1/d}$; we verified that $s=1$ to within $10^{-14}$ on every rescaled data set of the kit, so the same list could be passed to the \texttt{R=} option of PROC MODECLUS. On the rescaled data our implementation reproduced the benchmark's MC20 decision for every seed. PROC MODECLUS (SAS 9.4 TS1M9, Linux x64, SAS OnDemand for Academics) was run with \texttt{METHOD=1} and \texttt{METHOD=2}, \texttt{JOIN=}$\alpha$, and \texttt{BY} replication; the number of clusters per radius was read from the \texttt{OUTSUM=} data set (one row per radius and method, including radii with a single cluster). A replication counts as $\hat K\ge2$ if any radius gives at least two clusters, matching MC20.
 
-\paragraph{Results} Table~5 of the main paper gives the rates; Table~\ref{tab:sasci} adds exact upper 95\% bounds for the null cells. Our implementation agreed with \texttt{METHOD=2} on 98.5--100\% of (data set, radius) pairs in every cell. Agreement with \texttt{METHOD=1} was 99.6--100\% in one dimension but 89.7\% (A1) and 90.2\% (H4) in two dimensions; all differences were at intermediate radii ($i=6,\dots,16$), where \texttt{METHOD=1} found fewer clusters on average. The maximum over radii, which drives the decision, was almost unaffected (A1: 0.98 for \texttt{METHOD=1} against 0.99 for \texttt{METHOD=2}), except in the dense-bridge trap T7, where \texttt{METHOD=1} split the density in 54\% of replications and \texttt{METHOD=2} in 26\%.
+\paragraph{Results} Table~7 of the main paper gives the rates; Table~\ref{tab:sasci} adds exact upper 95\% bounds for the null cells. These cells give no statistically significant evidence of inflation, which is not evidence that PROC MODECLUS is conservative: with 100 replications a one-sided exact binomial test at level 0.05 rejects only for at least 10 events when $\alpha=0.05$ and has power 0.22 against a true rate of 0.075 and 0.55 against 0.10 (at $\alpha=0.10$: 0.43 against 0.15). Several upper bounds exceed the nominal level, for example 0.070 at $\alpha=0.05$ for 2 of 100. Our implementation agreed with \texttt{METHOD=2} on 98.5--100\% of (data set, radius) pairs in every cell. Agreement with \texttt{METHOD=1} was 99.6--100\% in one dimension but 89.7\% (A1) and 90.2\% (H4) in two dimensions; all differences were at intermediate radii ($i=6,\dots,16$), where \texttt{METHOD=1} found fewer clusters on average. The maximum over radii, which drives the decision, was almost unaffected (A1: 0.98 for \texttt{METHOD=1} against 0.99 for \texttt{METHOD=2}), except in the dense-bridge trap T7, where \texttt{METHOD=1} split the density in 54\% of replications and \texttt{METHOD=2} in 26\%.
 
 \begin{table}[h]\centering
 \caption{SAS PROC MODECLUS on one-dimensional uniform data: share of replications with $\hat K\ge2$ and exact (Clopper--Pearson) upper 95\% bound; 100 replications per cell.}\label{tab:sasci}
@@ -193,5 +201,141 @@ $n$ & $\alpha$ & \texttt{METHOD=1} [upper] & \texttt{METHOD=2} [upper] & ours\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+
+%======================================================================
+\section{Pre-registered benchmark: every cell}\label{s:ledger}
+
+Table~\ref{tab:ledger} lists all 32 cells of the pre-registered benchmark of Section~5.6 of the main paper (9400 data sets; seeds $7\,000\,000+100\,000\,(c-1)+i$ for cell $c$ and replication $i$). Null cells (N1--N5, T): $P(\hat K\ge2)$ with exact one-sided upper 95\% bound. M1/M2: recovery of all nine groups / $P(\hat K>9)$. Power cells: end-to-end recovery. The trap block re-checked SC-DENS variants only. Per-replication results are in \texttt{experiments/v2/results/bench\_v2.jsonl}.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{rlrrlccccc}
+\caption{Pre-registered benchmark, all cells.}\label{tab:ledger}\\
+\toprule
+cell & scen. & $n$ & reps & level & SC1 & SCXF & SCMS & MC20 & MC3\\
+\midrule
+\endfirsthead
+\toprule
+cell & scen. & $n$ & reps & level & SC1 & SCXF & SCMS & MC20 & MC3\\
+\midrule
+\endhead
+1 & N1 & 50 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.018 [0.033] & 0.005 [0.016] \\
+1 & N1 & 50 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.072 [0.098] & -- \\
+2 & N1 & 100 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.020 [0.036] & 0.005 [0.016] \\
+2 & N1 & 100 & 400 & 0.1 & 0.003 [0.012] & 0.000 [0.007] & 0.000 [0.007] & 0.058 [0.080] & -- \\
+3 & N1 & 200 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.007 [0.019] & 0.007 [0.019] \\
+3 & N1 & 200 & 400 & 0.1 & 0.003 [0.012] & 0.000 [0.007] & 0.000 [0.007] & 0.037 [0.057] & -- \\
+4 & N1 & 500 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.013 [0.026] & 0.003 [0.012] \\
+4 & N1 & 500 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.025 [0.042] & -- \\
+5 & N1 & 1000 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.015 [0.029] & 0.000 [0.007] \\
+5 & N1 & 1000 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.033 [0.051] & -- \\
+6 & N2 & 100 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+6 & N2 & 100 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+7 & N2 & 200 & 400 & 0.05 & 0.003 [0.012] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+7 & N2 & 200 & 400 & 0.1 & 0.003 [0.012] & 0.003 [0.012] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+8 & N2 & 500 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+8 & N2 & 500 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+9 & N3 & 100 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+9 & N3 & 100 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+10 & N3 & 200 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+10 & N3 & 200 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+11 & N3 & 500 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+11 & N3 & 500 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+12 & N4 & 200 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+12 & N4 & 200 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+13 & N4 & 500 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+13 & N4 & 500 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+14 & N5 & 200 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+14 & N5 & 200 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+15 & N5 & 500 & 400 & 0.05 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] \\
+15 & N5 & 500 & 400 & 0.1 & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & 0.000 [0.007] & -- \\
+16 & M1 & 2700 & 200 & 0.05 & 0.00 / 0.000 & 0.00 / 0.000 & 0.00 / 0.000 & 0.41 / 0.000 & 0.01 / 0.000 \\
+17 & M2 & 2700 & 200 & 0.05 & 0.02 / 0.000 & 0.04 / 0.000 & 0.00 / 0.000 & 0.02 / 0.000 & 0.00 / 0.000 \\
+18 & A1 & 200 & 200 & 0.05 & 0.230 & 0.300 & 0.075 & 0.630 & 0.235 \\
+19 & A1 & 500 & 200 & 0.05 & 0.430 & 0.490 & 0.235 & 0.995 & 0.370 \\
+20 & A1 & 2000 & 200 & 0.05 & 0.875 & 0.950 & 0.910 & 1.000 & 0.975 \\
+21 & A5 & 2000 & 200 & 0.05 & 0.000 & 0.000 & 0.000 & 0.365 & 0.005 \\
+22 & H2 & 2000 & 200 & 0.05 & 0.885 & 0.840 & 0.990 & 1.000 & 1.000 \\
+23 & H4 & 2000 & 200 & 0.05 & 0.645 & 0.800 & 0.620 & 0.995 & 0.000 \\
+24 & T1 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+25 & T2 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+26 & T3 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+27 & T4 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+28 & T5 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+29 & T7 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+30 & U1 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+31 & U2 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+32 & U3 & 2000 & 200 & 0.05 & 0.000 [0.015] & 0.000 [0.015] & 0.000 [0.015] & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+%======================================================================
+\section{Coverage-aware recovery metrics}\label{s:coverage}
+
+Protocol: \texttt{experiments/v3/PREREG\_v3.md} (E4), frozen before the run. First 100 data sets of each power cell of the benchmark. SC-DENS labels only the discovery half of the run that produced its partition, so its metrics are computed on that half; MC20 labels all points. Background points are excluded from coverage and recall; the adjusted Rand index (ARI) treats unassigned points as one extra label. ``rec, cov $\ge.5$'': the frozen recovery criterion and, in addition, coverage of at least one half. Coverage and minimum per-component recall are averaged over replications with $\hat K\ge2$. MC20 was re-run to keep its labels and reproduced the stored benchmark decision in every data set.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Coverage-aware metrics (100 data sets per cell).}\label{tab:coverage}
+\begin{tabular}{llccccc}
+\toprule
+cell & method & recovery & rec, cov $\ge.5$ & ARI & coverage$\mid\hat K\ge2$ & min recall$\mid\hat K\ge2$\\
+\midrule
+A1, $n=200$ & SC1 & 0.19 & 0.19 & 0.11 & 0.79 & 0.73\\
+ & SCXF & 0.27 & 0.27 & 0.17 & 0.81 & 0.75\\
+ & MC20 & 0.59 & 0.59 & 0.59 & 0.99 & 0.95\\
+A1, $n=500$ & SC1 & 0.41 & 0.41 & 0.23 & 0.77 & 0.73\\
+ & SCXF & 0.48 & 0.48 & 0.28 & 0.78 & 0.75\\
+ & MC20 & 1.00 & 1.00 & 0.87 & 0.98 & 0.95\\
+A1, $n=2000$ & SC1 & 0.84 & 0.84 & 0.43 & 0.73 & 0.71\\
+ & SCXF & 0.94 & 0.94 & 0.49 & 0.74 & 0.71\\
+ & MC20 & 1.00 & 1.00 & 0.85 & 0.97 & 0.94\\
+A5, $n=2000$ & SC1 & 0.00 & 0.00 & 0.00 & -- & --\\
+ & SCXF & 0.00 & 0.00 & 0.00 & -- & --\\
+ & MC20 & 0.36 & 0.36 & 0.29 & 1.00 & 0.92\\
+H2, $n=2000$ & SC1 & 0.88 & 0.88 & 0.94 & 0.98 & 0.94\\
+ & SCXF & 0.86 & 0.86 & 0.94 & 0.99 & 0.94\\
+ & MC20 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00\\
+H4, $n=2000$ & SC1 & 0.58 & 0.58 & 0.52 & 0.99 & 0.90\\
+ & SCXF & 0.82 & 0.82 & 0.74 & 0.99 & 0.90\\
+ & MC20 & 0.99 & 0.99 & 0.96 & 1.00 & 0.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Re-run for draft 0.4} Protocol: \texttt{experiments/v4/PREREG\_v4.md} (addendum), frozen before the run; same 600 data sets and splits; script \texttt{experiments/v4/code/e4\_v4.py}. The re-run reproduced the coverage and ARI of Table~\ref{tab:coverage} exactly. Table~\ref{tab:coverage2} adds coverage of the full sample (SC-DENS: validation points unassigned), coverage on the common discovery half $D$ for SC1 and MC20 (MC20 is run on all points and evaluated on $D$; for SCXF the labelled half can be either half, so no common subset is defined), and the ARI on foreground points as pre-registered. These cells contain no background points, so the foreground and all-point ARI coincide.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Coverage under three denominators and foreground ARI (100 data sets per cell; coverage averaged over replications with $\hat K\ge2$).}\label{tab:coverage2}
+\begin{tabular}{llccccc}
+\toprule
+cell & method & cov. own half & cov. full sample & cov. on $D$ & ARI (fg) & ARI (fg) on $D$\\
+\midrule
+A1, $n=200$ & SC1 & 0.79 & 0.40 & 0.79 & 0.11 & 0.11\\
+ & SCXF & 0.81 & 0.41 & n/a & 0.17 & n/a\\
+ & MC20 & 0.99 & 0.99 & 0.98 & 0.59 & 0.58\\
+A1, $n=500$ & SC1 & 0.77 & 0.38 & 0.77 & 0.23 & 0.23\\
+ & SCXF & 0.78 & 0.39 & n/a & 0.28 & n/a\\
+ & MC20 & 0.98 & 0.98 & 0.98 & 0.87 & 0.87\\
+A1, $n=2000$ & SC1 & 0.73 & 0.37 & 0.73 & 0.43 & 0.43\\
+ & SCXF & 0.74 & 0.37 & n/a & 0.49 & n/a\\
+ & MC20 & 0.97 & 0.97 & 0.97 & 0.85 & 0.85\\
+A5, $n=2000$ & SC1 & -- & -- & -- & 0.00 & 0.00\\
+ & SCXF & -- & -- & n/a & 0.00 & n/a\\
+ & MC20 & 1.00 & 1.00 & 1.00 & 0.29 & 0.29\\
+H2, $n=2000$ & SC1 & 0.98 & 0.49 & 0.98 & 0.94 & 0.94\\
+ & SCXF & 0.99 & 0.49 & n/a & 0.94 & n/a\\
+ & MC20 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00\\
+H4, $n=2000$ & SC1 & 0.99 & 0.49 & 0.99 & 0.52 & 0.52\\
+ & SCXF & 0.99 & 0.49 & n/a & 0.74 & n/a\\
+ & MC20 & 1.00 & 1.00 & 1.00 & 0.96 & 0.96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Calibration re-run for draft 0.4}\label{s:calib4}
+
+Protocol: \texttt{experiments/v4/PREREG\_v4.md}, hashed in \texttt{experiments/v4/FROZEN.sha256} before the run; script \texttt{experiments/v4/code/calib\_v4.py}; same 3500 data sets, seeds and splits as the draft-0.3 check. The re-run corrects two deviations from the stated pipeline found by an independent review. (i) In draft 0.3 the split-boundary check dropped candidates with an empty core or band before BY; 215 candidates in 210 replications were affected. The production code (\texttt{certify} in \texttt{sc\_dens.py}) always kept them with $p=1$; only the calibration script differed. (ii) The sub-null check skipped sub-tests with $M_{jk}=0$ and then drew one p-value from those left, so that the selected p-value depended on $V$. In the re-run the sub-test is chosen from $D$ before $V$ is read. No chosen sub-test had $M_{jk}=0$. The re-run also records true ratios with 4, 16 and 32 midpoint sub-points per axis. Against the 32-point rule, the relative error of the 15{,}834 regional ratios was median $2.4\times10^{-3}$, 99th percentile $4.5\times10^{-2}$ and maximum $7.6\times10^{-2}$ for the frozen 4-point rule, and at most $3.5\times10^{-3}$ for 16 points. Recomputing all rates with 32-point boundaries changed none by more than 0.004. Unconditional rates (all 500 replications, replications without a testable candidate counted as no rejection), the version that drops untestable candidates, and the stress test are in \texttt{experiments/v4/results/tables\_v4.md}; the stress-test rates for U2 over the 221 replications with a testable candidate were 0.045 (upper bound 0.076) at $q=0.05$ and 0.081 (0.118) at $q=0.10$.
 
 \end{document}
